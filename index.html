@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Detalles que hablan por ti</title>
+    <meta name="description" content="AURA: flores naturales, ramos tejidos a crochet, amigurumis en cúpula con luces, detalles de graduación y decoración de eventos en Lima.">
+    <link rel="stylesheet" href="estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+        body { background-color: #fbf9f5; color: #1b1c1a; font-family: 'DM Sans', sans-serif; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .font-handwriting { font-family: 'Caveat', cursive; }
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+        #modal-overlay { transition: opacity 0.3s ease; }
+        #modal-content { transition: transform 0.3s ease; }
+        .filtro.activo { background:#18381a; color:#fff; border-color:#18381a; }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#c7edc1] selection:text-[#022107]">
+
+    <!-- ============ CABECERA ============ -->
+    <div class="sticky top-0 z-40">
+        <div class="bg-[#18381a] text-white text-xs sm:text-sm font-medium text-center px-4 py-2 flex items-center justify-center gap-2">
+            <span aria-hidden="true">✨</span>
+            <span>Entregas express hoy en Lima Metropolitana <span class="hidden sm:inline">• Diseños botánicos de autor</span></span>
+        </div>
+        <header class="w-full bg-[#fbf9f5]/95 backdrop-blur-md border-b border-[#c2c8be]/40">
+            <div class="max-w-7xl mx-auto px-5 md:px-8 py-3 flex items-center justify-between gap-4">
+                <a href="#inicio" class="flex flex-col text-left shrink-0">
+                    <span class="font-serif text-3xl font-semibold text-[#18381a] leading-none tracking-tight">AURA</span>
+                    <span class="text-[11px] tracking-wide text-[#685d4c] font-medium mt-1">Detalles que hablan por ti</span>
+                </a>
+                <nav class="hidden md:flex items-center gap-8 text-[15px]">
+                    <a href="#inicio" class="text-[#18381a] font-medium">Inicio</a>
+                    <a href="#catalogo" class="text-[#685d4c] hover:text-[#18381a]">Catálogo</a>
+                    <a href="#personaliza" class="text-[#685d4c] hover:text-[#18381a] flex items-center gap-1.5">
+                        Personalizar <span class="text-[9px] uppercase font-bold bg-[#c7edc1] text-[#022107] px-1.5 py-0.5 rounded">Nuevo</span>
+                    </a>
+                    <a href="#nosotros" class="text-[#685d4c] hover:text-[#18381a]">Nosotros</a>
+                </nav>
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <button onclick="toggleBuscar()" aria-label="Buscar" class="w-10 h-10 rounded-full flex items-center justify-center text-[#18381a] hover:bg-[#f0e0cb]/60">
+                        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    </button>
+                    <a href="https://wa.me/51968730803" target="_blank" class="hidden sm:flex items-center gap-2 bg-[#18381a] text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-[#2f4f2f]">
+                        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg> Escríbenos
+                    </a>
+                    <button onclick="document.getElementById('menu-movil').classList.toggle('hidden')" aria-label="Menú" class="md:hidden w-10 h-10 rounded-full flex items-center justify-center text-[#18381a] hover:bg-[#f0e0cb]/60">
+                        <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                    </button>
+                </div>
+            </div>
+            <nav id="menu-movil" class="hidden md:hidden border-t border-[#c2c8be]/30 px-5 pb-3 flex flex-col text-[15px]" onclick="if(event.target.tagName==='A')this.classList.add('hidden')">
+                <a href="#inicio" class="py-2.5 text-[#18381a] font-medium">Inicio</a>
+                <a href="#catalogo" class="py-2.5 text-[#685d4c]">Catálogo</a>
+                <a href="#personaliza" class="py-2.5 text-[#685d4c]">Personalizar</a>
+                <a href="#nosotros" class="py-2.5 text-[#685d4c]">Nosotros</a>
+                <a href="https://wa.me/51968730803" target="_blank" class="mt-2 flex items-center justify-center gap-2 bg-[#18381a] text-white text-sm font-semibold px-5 py-2.5 rounded-full"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg> Escríbenos</a>
+            </nav>
+            <div id="barra-buscar" class="hidden border-t border-[#c2c8be]/30">
+                <div class="max-w-7xl mx-auto px-5 md:px-8 py-3">
+                    <input id="buscar" type="search" placeholder="Buscar: girasol, cúpula, graduación…" oninput="buscar(this.value)" class="w-full text-base bg-white border border-[#c2c8be] rounded-full px-5 py-2.5 outline-none focus:border-[#18381a]">
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <!-- ============ COLECCIONES (BENTO) ============ -->
+    <section id="inicio" class="pt-6 pb-12 md:pt-8 px-5 md:px-6 max-w-7xl mx-auto scroll-mt-32">
+        <div class="text-center mb-6">
+            <span class="text-xs uppercase tracking-[0.25em] font-semibold text-[#685d4c]">Colecciones de autor</span>
+            <h1 class="font-serif text-3xl md:text-4xl text-[#18381a] mt-1">Descubre AURA</h1>
+        </div>
+        <div id="bento" class="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[340px]"></div>
+    </section>
+
+    <!-- ============ OCASIONES ============ -->
+    <section class="py-16 bg-[#fbf9f5] border-t border-[#c2c8be]/30 text-center">
+        <span class="text-xs uppercase tracking-[0.25em] font-semibold text-[#685d4c]">Inspiración</span>
+        <h2 class="font-serif text-4xl text-[#18381a] mt-2 mb-10">Para cada momento</h2>
+        <div class="flex gap-8 overflow-x-auto hide-scroll px-6 justify-start md:justify-center">
+            <button onclick="irACategoria('recuerdos-tejidos')" class="w-32 shrink-0 group">
+                <div class="w-20 h-20 rounded-full bg-[#f0e0cb]/60 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform"><span class="text-2xl">🎓</span></div>
+                <p class="font-serif text-[#18381a] font-medium">Graduaciones</p>
+            </button>
+            <button onclick="irACategoria('amigurumis')" class="w-32 shrink-0 group">
+                <div class="w-20 h-20 rounded-full bg-[#f0e0cb]/60 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform"><span class="text-2xl">💡</span></div>
+                <p class="font-serif text-[#18381a] font-medium">Cúpulas con luz</p>
+            </button>
+            <button onclick="irACategoria('decoracion-eventos')" class="w-32 shrink-0 group">
+                <div class="w-20 h-20 rounded-full bg-[#f0e0cb]/60 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform"><span class="text-2xl">🎂</span></div>
+                <p class="font-serif text-[#18381a] font-medium">Cumpleaños</p>
+            </button>
+            <button onclick="irACategoria('flores-naturales')" class="w-32 shrink-0 group">
+                <div class="w-20 h-20 rounded-full bg-[#f0e0cb]/60 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform"><span class="text-2xl">💐</span></div>
+                <p class="font-serif text-[#18381a] font-medium">Aniversarios</p>
+            </button>
+        </div>
+    </section>
+
+    <!-- ============ CATÁLOGO ============ -->
+    <section id="catalogo" class="py-16 bg-[#f5f3ef] border-t border-[#c2c8be]/30 px-6 scroll-mt-28">
+        <div class="max-w-7xl mx-auto">
+            <span class="text-xs uppercase tracking-[0.25em] font-semibold text-[#685d4c]">Fotos reales de nuestro taller</span>
+            <h2 class="font-serif text-4xl text-[#18381a] mt-2 mb-8">Catálogo</h2>
+            <div id="filtros" class="flex gap-2 overflow-x-auto hide-scroll mb-10"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12" id="product-grid"></div>
+        </div>
+    </section>
+
+    <!-- ============ PERSONALIZA ============ -->
+    <section id="personaliza" class="py-20 px-6 max-w-7xl mx-auto scroll-mt-28">
+        <div class="bg-[#eeddc8]/30 rounded-3xl p-10 flex flex-col md:flex-row items-center gap-10 border border-[#c2c8be]/40">
+            <div class="md:w-1/2">
+                <span class="text-xs font-bold uppercase bg-[#18381a]/10 text-[#18381a] px-3 py-1 rounded-full">✨ Taller de autor</span>
+                <h2 class="font-serif text-4xl text-[#18381a] mt-6 mb-4">Hazlo tuyo.</h2>
+                <p class="text-[#424840] mb-8">Cada historia es diferente. Personaliza tu arreglo con nombres, mensajes, flores naturales o tejidas, luces y detalles que hablen de ti.</p>
+                <a href="https://wa.me/51968730803?text=Hola%20AURA%2C%20quiero%20personalizar%20un%20detalle" target="_blank" class="inline-block bg-[#18381a] text-white text-sm font-bold uppercase px-8 py-4 rounded-xl hover:bg-[#2f4f2f]">Quiero personalizarlo</a>
+            </div>
+            <div class="md:w-1/2 w-full rounded-2xl overflow-hidden relative shadow-md">
+                <img src="fotos/amigurumi_cupula_tulipan_kimberly.jpg" alt="Cúpula con tulipán tejido y nombre personalizado" class="w-full h-80 object-cover" style="object-position:center 35%">
+                <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-md p-4 rounded-xl">
+                    <p class="font-handwriting text-xl text-[#18381a]">"Los detalles no son cosas pequeñas..."</p>
+                    <p class="text-[10px] uppercase text-[#685d4c] font-bold mt-1">Nombres y dedicatorias personalizadas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ NOSOTROS ============ -->
+    <section id="nosotros" class="py-16 px-6 bg-[#f5f3ef] border-t border-[#c2c8be]/30 scroll-mt-28">
+        <div class="max-w-3xl mx-auto text-center">
+            <span class="text-xs uppercase tracking-[0.25em] font-semibold text-[#685d4c]">Nosotros</span>
+            <h2 class="font-serif text-4xl text-[#18381a] mt-2 mb-4">Hecho a mano, con intención</h2>
+            <p class="text-[#424840]">En AURA creamos detalles que hablan por ti: flores naturales del día, ramos y amigurumis tejidos punto a punto, cúpulas con luz y decoraciones para tus celebraciones. Cada pedido se arma en nuestro taller en Lima y se personaliza con nombres, colores y dedicatorias.</p>
+        </div>
+    </section>
+
+    <footer class="border-t border-[#c2c8be]/40 py-10 px-6 text-center text-sm text-[#685d4c]">
+        <p class="font-serif text-xl text-[#18381a]">AURA</p>
+        <p class="mt-1">Detalles que hablan por ti · Pedidos por WhatsApp <a class="underline" href="https://wa.me/51968730803" target="_blank">968 730 803</a></p>
+    </footer>
+
+    <!-- ============ WIDGET WHATSAPP (abierto al iniciar) ============ -->
+    <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end">
+        <div id="ws-panel" class="mb-3 w-[300px] max-w-[calc(100vw-2.5rem)] bg-[#fbf9f5] rounded-2xl p-4 shadow-2xl border border-[#c2c8be]">
+            <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 bg-[#25d366] rounded-full animate-pulse"></span>
+                    <span class="text-sm font-bold text-[#18381a]">Atención WhatsApp AURA</span>
+                </div>
+                <button onclick="cerrarWs()" aria-label="Cerrar" class="w-7 h-7 rounded-full text-[#685d4c] hover:bg-[#f0e0cb]/60 text-xl leading-none">&times;</button>
+            </div>
+            <p class="text-[13px] text-[#424840] mb-3">¡Hola! ¿Tienes una idea o buscas un arreglo para hoy? Escríbenos directamente:</p>
+            <div id="ws-mensajes" class="space-y-2"></div>
+        </div>
+        <button onclick="toggleWs()" aria-label="Chatear por WhatsApp" class="bg-[#18381a] text-white w-14 h-14 rounded-full shadow-2xl hover:scale-105 transition-transform flex items-center justify-center">
+            <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg>
+        </button>
+    </div>
+
+    <!-- ============ MODAL DE PRODUCTO ============ -->
+    <div id="modal-overlay" class="fixed inset-0 bg-[#1b1c1a]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none">
+        <div id="modal-content" class="bg-[#fbf9f5] w-full max-w-4xl max-h-[90vh] rounded-3xl overflow-hidden flex flex-col md:flex-row shadow-2xl scale-95 border border-[#c2c8be]/50">
+            <div class="md:w-1/2 bg-[#f5f3ef] flex items-center justify-center p-4">
+                <img id="modal-img" src="" alt="Producto" class="w-full h-auto max-h-[60vh] md:max-h-[500px] object-contain rounded-xl">
+            </div>
+            <div class="md:w-1/2 p-8 flex flex-col overflow-y-auto">
+                <div class="flex justify-between items-start mb-2">
+                    <div>
+                        <span id="modal-cat" class="text-[10px] uppercase font-bold text-[#685d4c] tracking-widest">AURA</span>
+                        <h2 id="modal-title" class="font-serif text-3xl text-[#18381a] mt-1">Título</h2>
+                    </div>
+                    <button onclick="closeModal()" aria-label="Cerrar" class="text-3xl leading-none text-[#685d4c] hover:text-[#18381a]">&times;</button>
+                </div>
+                <p id="modal-desc" class="text-sm text-[#424840] mb-4 mt-2 border-b border-[#c2c8be]/30 pb-4">Descripción.</p>
+                <ul id="modal-incluye" class="text-sm text-[#424840] mb-6 space-y-1 list-disc pl-5"></ul>
+                <div class="flex items-baseline gap-3 mb-6">
+                    <span id="modal-price" class="font-serif text-3xl font-bold text-[#18381a]">S/. 0</span>
+                    <span id="modal-original" class="text-sm text-[#737970] line-through"></span>
+                    <span id="modal-nota" class="text-[11px] text-[#424840] ml-auto">Incluye IGV & tarjeta</span>
+                </div>
+                <a id="modal-ws-btn" href="#" target="_blank" class="mt-auto bg-[#18381a] text-white text-center text-xs font-bold uppercase py-4 rounded-xl hover:bg-[#2f4f2f]">Consultar por WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================
+        //  PARA EDITAR: categorías y productos.
+        //  Las fotos están en la carpeta "fotos" junto a este archivo.
+        //  Precio 0 = "A cotizar".
+        // =========================================================
+        const WHATSAPP = '51968730803';
+
+        // ► CATÁLOGO DESDE GOOGLE SHEETS
+        // Pega aquí el enlace CSV de "Archivo > Compartir > Publicar en la web" (hoja Productos).
+        // Si lo dejas vacío, o la hoja no responde, se usa la lista "productos" de abajo.
+        const SHEET_CSV_URL = '';
+
+        const categorias = [
+            { id: 'flores-naturales',   nombre: 'Flores Naturales',             badge: 'Frescura del día',   desc: 'Rosas, lirios stargazer, girasoles y gerberas frescas, en ramo o jarrón.', img: 'fotos/natural_mix_lirios_rosas_girasoles.jpg', pos: 'center 25%', span: 'md:col-span-4' },
+            { id: 'flores-tejidas',     nombre: 'Ramos Tejidos',                badge: '100% hecho a mano',  desc: 'Girasoles, tulipanes, lirios y personajes tejidos a crochet. Flores que no se marchitan.', img: 'fotos/collage_ramos_tejidos.jpg', pos: 'center', span: 'md:col-span-8' },
+            { id: 'amigurumis',         nombre: 'Amigurumis & Cúpulas con Luz', badge: 'Personalizable',     desc: 'Personajes tejidos en cúpulas de vidrio y cajas de madera con luces LED.', img: 'fotos/amigurumi_cupula_tulipan_kimberly.jpg', pos: 'center 35%', span: 'md:col-span-4' },
+            { id: 'recuerdos-tejidos',  nombre: 'Detalles para Graduación',     badge: 'Con su nombre',      desc: 'Globos burbuja personalizados, ositos con birrete y flores eternas.', img: 'fotos/graduacion_globo_osito_angie.jpg', pos: 'center 15%', span: 'md:col-span-4' },
+            { id: 'orquideas-plantas',  nombre: 'Orquídeas & Botánica',         badge: 'Plantas vivas',      desc: 'Orquídeas Phalaenopsis vivas de una y dos varas, con floración prolongada.', img: 'fotos/orquidea_blanca_dos_varas.jpg', pos: 'center 25%', span: 'md:col-span-4' },
+            { id: 'decoracion-eventos', nombre: 'Decoraciones y Catering',      badge: 'Montaje completo',   desc: 'Cumpleaños temáticos con arcos de globos, paneles y letras con nombre, más mesas de bocaditos y coffee break para tus eventos.', img: 'fotos/decoracion_unicornio_estela.jpg', pos: 'center', span: 'md:col-span-12' }
+        ];
+
+        const productos = [
+            // --- Amigurumis & Cúpulas con Luz ---
+            { cat: 'amigurumis', nombre: 'Cúpula Tulipán Corazón con Nombre', precio: 70, img: 'fotos/amigurumi_cupula_tulipan_kimberly.jpg', badge: 'Bestseller',
+              desc: 'Detalle personalizado: tulipán en forma de corazón tejido a mano, en macetita tejida, dentro de cúpula de vidrio con base de pino y luces LED. Personalizamos la cúpula con el nombre que elijas.',
+              incluye: ['Tulipán corazón y maceta tejidos', 'Cúpula de vidrio con base de madera', 'Luces LED cálidas (a pilas)', 'Nombre personalizado en vinil'] },
+            { cat: 'amigurumis', nombre: 'Cúpula Pollito & Girasol con Luces', precio: 70, img: 'fotos/amigurumi_pollito_cupula.jpg', badge: '',
+              desc: 'Pollito amigurumi con su girasol a crochet, dentro de cúpula de vidrio con base de pino y guirnalda de luces LED.',
+              incluye: ['Pollito amigurumi tejido a mano', 'Girasol a crochet', 'Cúpula de vidrio con base de madera', 'Luces LED cálidas (a pilas)'] },
+            { cat: 'amigurumis', nombre: 'Box Doctor/Veterinario Amigurumi', precio: 145, img: 'fotos/amigurumi_veterinaria_caja.jpg', badge: 'Bestseller',
+              desc: 'Muñeco con mandil, uniforme, estetoscopio y maletín, abrazando a un perrito tejido, con maceta de margaritas. En caja de madera con asa y luces LED. Personalizamos cabello, uniforme y accesorios.',
+              incluye: ['Muñeco amigurumi personalizado', 'Perrito tejido', 'Maceta con margaritas a crochet', 'Caja de madera con luces LED'] },
+
+            { cat: 'amigurumis', nombre: 'Amigurumi Caporal Personalizado', precio: 130, img: 'fotos/amigurumi_caporal_cupula.jpg', badge: 'Nuevo',
+              desc: 'Muñeca amigurumi con traje de caporal blanco y verde con brillos, sombrero y botas plateadas, en cúpula de vidrio con luces LED y nombre personalizado. Hacemos el traje en los colores de tu danza.',
+              incluye: ['Muñeca amigurumi con traje de caporal', 'Cúpula de vidrio con base de madera', 'Luces LED cálidas (a pilas)', 'Nombre personalizado en vinil'] },
+            { cat: 'amigurumis', nombre: 'Caja Shrek & Fiona con Luces', precio: 120, img: 'fotos/amigurumi_caja_shrek_fiona.jpg', badge: 'Nuevo',
+              desc: 'Pareja de girasoles amigurumi con caritas de Shrek y Fiona, hojas tejidas y macetero, en caja de madera con frente transparente, luces LED y nombre personalizado.',
+              incluye: ['Pareja de girasoles amigurumi', 'Caja de madera con frente transparente', 'Luces LED cálidas (a pilas)', 'Nombre personalizado en vinil'] },
+
+            // --- Ramos Tejidos ---
+            { cat: 'flores-tejidas', nombre: 'Ramo Tejido Hombre Araña & Tulipán', precio: 60, original: 75, img: 'fotos/tejido_ramo_hombre_arana_tulipan.jpg', badge: 'Bestseller',
+              desc: 'Hombre Araña de traje negro colgando de su telaraña, tulipán rojo con araña bordada, tarjeta estrellada y envoltura azul con lazo azul rey.',
+              incluye: ['Amigurumi del personaje', 'Tulipán rojo a crochet', 'Envoltura azul y tul blanco'] },
+            { cat: 'flores-tejidas', nombre: 'Ramo Tejido Girasol, Tulipán & Abejita', precio: 100, img: 'fotos/tejido_ramo_girasol_abejita.jpg', badge: 'Nuevo',
+              desc: 'Girasol grande, tulipán rosa, lavanda y florcitas blancas tejidas a mano, con abejita amigurumi. Envuelto en malla de yute con cinta satinada.',
+              incluye: ['Girasol, tulipán y lavanda a crochet', 'Abejita amigurumi', 'Envoltura de yute y tul marfil'] },
+            { cat: 'flores-tejidas', nombre: 'Ramo Tejido Pingüinos Enamorados', precio: 135, img: 'fotos/tejido_ramo_pinguinos_girasol.jpg', badge: 'Bestseller',
+              desc: 'Pareja de pingüinos amigurumi con corazones, girasol grande, margarita y lavanda. Papel negro con filo dorado, tul de perlas y lazo amarillo.',
+              incluye: ['Pareja de pingüinos amigurumi', 'Girasol con corazones tejidos', 'Margarita y lavanda a crochet'] },
+            { cat: 'flores-tejidas', nombre: 'Ramo Tejido "Feliz" Amarillo', precio: 95, img: 'fotos/tejido_ramo_feliz_amarillo.jpg', badge: 'Nuevo',
+              desc: 'Girasol sonriente, tulipán amarillo, gerbera y margaritas tejidas, en papel blanco plisado con borde de perlas y lazo amarillo.',
+              incluye: ['Girasol sonriente, tulipán y gerbera', 'Dos margaritas tejidas', 'Envoltura blanca con perlas'] },
+            { cat: 'flores-tejidas', nombre: 'Ramo Tejido Lirio Dorado', precio: 125, img: 'fotos/tejido_ramo_lirio_rapunzel.jpg', badge: 'Nuevo',
+              desc: 'Gran lirio amarillo tejido con espirales doradas y microluces, florcitas blancas, hojas y lavanda, en papel lila y rosa.',
+              incluye: ['Lirio grande a crochet', 'Espirales con microluces', 'Envoltura lila y cinta "Just for you"'] },
+            { cat: 'flores-tejidas', nombre: 'Ramo Tejido Amarillo con Abejita', precio: 140, img: 'fotos/tejido_ramo_amarillo_abejita.jpg', badge: 'Nuevo',
+              desc: 'Girasol, dos tulipanes amarillos, magnolia, ramito de florcitas con perla, lavanda y rama de hojas, todo tejido a mano, con abejita amigurumi. Envuelto en papel periódico y perlado, tul rosado plisado con borde de perlas y cinta "Just for you".',
+              incluye: ['Girasol, 2 tulipanes y magnolia a crochet', 'Florcitas con perla, lavanda y hojas tejidas', 'Abejita amigurumi', 'Tul rosado plisado con perlas y cinta "Just for you"'] },
+            { cat: 'flores-tejidas', nombre: 'Ramo Tejido Girasoles & Snoopy', precio: 60, img: 'fotos/tejido_ramo_girasoles_perrito.jpg', badge: 'Nuevo',
+              desc: 'Dos girasoles tejidos a mano con hojas a crochet, Snoopy de peluche con chompita amarilla y hortensias granate, en papel coreano durazno con lazo amarillo.',
+              incluye: ['2 girasoles tejidos con hojas', 'Snoopy de peluche', 'Hortensias granate decorativas', 'Papel durazno y lazo amarillo'] },
+            { cat: 'flores-tejidas', nombre: 'Ramo Tulipanes "TE AMO"', precio: 150, original: 175, img: 'fotos/tejido_ramo_te_amo.jpg', badge: 'Bestseller',
+              desc: '5 tulipanes tejidos en azul y blanco formando TE AMO, corazón tejido y florcitas azules y blancas con perla. Envoltura azul con tul blanco y lazo azul rey.',
+              incluye: ['5 tulipanes tejidos con letras TE AMO', 'Corazón tejido', 'Florcitas con perla', 'Envoltura azul, tul blanco y lazo azul rey'] },
+            { cat: 'flores-tejidas', nombre: 'Caja de 3 Girasoles con Luces', precio: 80, img: 'fotos/tejido_caja_3_girasoles_luces.jpg', badge: 'Nuevo',
+              desc: 'Tres girasoles tejidos a crochet con hojas, sobre fondo negro con detalles dorados, en caja de madera con frente transparente y luces LED cálidas.',
+              incluye: ['3 girasoles tejidos a mano', 'Caja de madera con frente transparente', 'Luces LED cálidas (a pilas)'] },
+            { cat: 'flores-tejidas', nombre: 'Caja Girasol & Margarita con Luces', precio: 50, img: 'fotos/tejido_caja_girasol_margarita.jpg', badge: 'Nuevo',
+              desc: 'Un girasol y una margarita tejidos a mano sobre tarjeta negra "Just for you", en caja de madera con frente transparente y luces LED.',
+              incluye: ['Girasol y margarita tejidos', 'Tarjeta "Just for you"', 'Caja de madera con luces LED'] },
+
+            // --- Flores Naturales ---
+            { cat: 'flores-naturales', nombre: 'Jarrón Natural Lirios, Rosas & Girasoles', precio: 85, img: 'fotos/natural_mix_lirios_rosas_girasoles.jpg', badge: 'Bestseller',
+              desc: 'Rosas rojas y durazno, lirio stargazer, girasoles, gerbera, aster, eucalipto y gypsophila en jarrón de cerámica blanca.',
+              incluye: ['Flores frescas del día', 'Jarrón de cerámica', 'Tarjeta con dedicatoria'] },
+            { cat: 'flores-naturales', nombre: 'Ramo AURA Rosas Rosadas & Aster', precio: 60, img: 'fotos/natural_ramo_aura_rosas_rosadas.jpg', badge: 'Nuevo',
+              desc: '12 rosas rosadas y crema con lluvia de aster fucsia, en papel verde olivo y blanco con cinta "Just for you".',
+              incluye: ['12 rosas frescas', 'Aster fucsia', 'Jarrón y tarjeta'] },
+
+            { cat: 'flores-naturales', nombre: 'Ramo de 8 Rosas', precio: 35, original: 50, img: 'fotos/natural_ramo_8_rosas.jpg', badge: 'Promoción',
+              desc: '6 rosas rojas y 2 rosas crema con aster rosado y flor de cera, en papel tipo tela blanco y negro con filo dorado y cinta negra. Un detalle clásico y elegante.',
+              incluye: ['6 rosas rojas y 2 rosas crema', 'Aster rosado y flor de cera', 'Envoltura blanca y negra con cinta'] },
+
+            { cat: 'flores-naturales', nombre: 'Ramo de Lirios y Rosas', precio: 100, img: 'fotos/natural_ramo_lirios_rosas.jpg', badge: 'Nuevo',
+              desc: 'Rosas rojas y rosadas, lirios stargazer, girasoles, gerbera, gypsophila y eucalipto, en papel coreano durazno y bolsa transparente con asa. Incluye tarjeta con dedicatoria.',
+              incluye: ['Rosas rojas y rosadas', 'Lirios stargazer y girasoles', 'Gerbera, gypsophila y eucalipto', 'Bolsa transparente con asa y tarjeta'] },
+
+            { cat: 'flores-naturales', nombre: 'Ramo Buchón de 30 Rosas', precio: 100, img: 'fotos/natural_buchon_30_rosas.jpg', badge: 'Nuevo',
+              desc: '30 rosas rojas naturales en ramo buchón, envueltas en papel blanco con filo dorado y cinta satinada con mensaje personalizado.',
+              incluye: ['30 rosas rojas frescas', 'Papel blanco con filo dorado', 'Cinta con mensaje personalizado', 'Tarjeta con dedicatoria'] },
+            { cat: 'flores-naturales', nombre: 'Caja de Rosas con Champagne', precio: 0, img: 'fotos/natural_rosas_champagne.jpg', badge: 'Cumpleaños',
+              desc: 'Caja de madera con rosas rojas naturales y espumante, globo de estrella "Feliz Cumpleaños" y tarjeta con dedicatoria. El regalo perfecto para celebrar.',
+              incluye: ['Rosas rojas frescas en caja de madera', 'Botella de espumante', 'Globo de estrella "Feliz Cumpleaños"', 'Tarjeta con dedicatoria'] },
+            { cat: 'flores-naturales', nombre: 'Ramo Pequeño de Girasoles', precio: 35, img: 'fotos/natural_ramo_girasoles_pequeno.jpg', badge: 'Nuevo',
+              desc: 'Girasoles y rosas amarillas con gypsophila y follaje, en papel durazno "I love you" con cinta amarilla y tarjeta.',
+              incluye: ['Girasoles y rosas amarillas', 'Gypsophila y follaje', 'Papel durazno y cinta amarilla', 'Tarjeta con dedicatoria'] },
+
+            { cat: 'flores-naturales', nombre: 'Ramo Grande de Girasoles', precio: 0, img: 'fotos/natural_ramo_grande_girasoles.jpg', badge: 'Nuevo',
+              desc: 'Girasoles naturales con margaritas lilas y eucalipto, en papel coreano rosado y crema con malla decorativa y lazo rosado.',
+              incluye: ['Girasoles frescos', 'Margaritas lilas y eucalipto', 'Papel rosado con malla decorativa', 'Lazo y tarjeta con dedicatoria'] },
+
+            // --- Graduación ---
+            { cat: 'recuerdos-tejidos', nombre: 'Globo Burbuja Graduación & Osito', precio: 65, img: 'fotos/graduacion_globo_osito_angie.jpg', badge: 'Nuevo',
+              desc: 'Globo burbuja con nombre en vinil dorado, osito con birrete y toga, tulipán tejido y canasta de bambú.',
+              incluye: ['Globo burbuja personalizado', 'Osito con birrete', 'Tulipán tejido', 'Canasta de bambú'] },
+
+            { cat: 'recuerdos-tejidos', nombre: 'Box Graduación Promo 2026 · Para Él', precio: 70, img: 'fotos/graduacion_box_promo_el.jpg', badge: 'Nuevo',
+              desc: 'Caja "¡Lo lograste!" con peluche graduado con birrete y diploma, globo burbuja "Felicitaciones a mi graduado favorito", globo estrella azul "Promo 2026" y golosinas, con papel azul y dorado.',
+              incluye: ['Peluche con birrete y diploma', 'Globo burbuja de graduación', 'Globo estrella "Promo 2026"', 'Golosinas', 'Caja redonda decorada'] },
+            { cat: 'recuerdos-tejidos', nombre: 'Box Graduación Promo 2026 · Para Ella', precio: 100, img: 'fotos/graduacion_box_promo_ella.jpg', badge: 'Nuevo',
+              desc: 'Graduadita tejida a mano con toga y birrete, rodeada de rosas y florcitas tejidas, globo burbuja rosado "Lo lograste" y globo estrella "Promo 2026", en caja rosada "Felicitaciones".',
+              incluye: ['Graduadita amigurumi tejida a mano', 'Rosas y florcitas decorativas', 'Globo burbuja "Lo lograste"', 'Globo estrella "Promo 2026"', 'Caja redonda rosada'] },
+
+            { cat: 'recuerdos-tejidos', nombre: 'Box Osito Graduado con Nombre', precio: 75, img: 'fotos/graduacion_box_osito_nombre.jpg', badge: 'Nuevo',
+              desc: 'Osito de peluche con birrete y toga, globo burbuja lila "Felicidades Graduada", tulipanes decorativos y golosinas, en caja blanca con lazo lila y el nombre personalizado en dorado.',
+              incluye: ['Osito con birrete y toga', 'Globo burbuja "Felicidades Graduada"', 'Tulipanes decorativos y golosinas', 'Caja con nombre personalizado'] },
+            { cat: 'recuerdos-tejidos', nombre: 'Box Graduadita con Rosas Naturales', precio: 130, img: 'fotos/graduacion_box_graduadita_rosas.jpg', badge: 'Nuevo',
+              desc: 'Graduadita tejida a mano con toga, birrete y diploma, rodeada de rosas rosadas naturales, gypsophila y eucalipto, con tulipanes decorativos, chocolate, globo burbuja "Lo lograste" y globo estrella "Promo 2026", en caja rosada "Felicitaciones".',
+              incluye: ['Graduadita amigurumi tejida a mano', 'Rosas rosadas naturales, gypsophila y eucalipto', 'Globo burbuja y globo estrella "Promo 2026"', 'Chocolate y caja rosada "Felicitaciones"'] },
+
+            { cat: 'recuerdos-tejidos', nombre: 'Graduado Tejido en Cúpula', precio: 90, img: 'fotos/graduacion_graduado_cupula.jpg', badge: 'Nuevo',
+              desc: 'Muñeco graduado tejido a mano con toga, estola dorada y diploma, en cúpula de vidrio con base de madera, luces LED y el texto "Mi Graduación" en dorado. Personalizable con nombre.',
+              incluye: ['Graduado amigurumi tejido a mano', 'Cúpula de vidrio con base de madera', 'Luces LED cálidas (a pilas)', 'Texto o nombre en vinil dorado'] },
+            { cat: 'recuerdos-tejidos', nombre: 'Ramo Graduada Tejida con Lirio', precio: 120, img: 'fotos/graduacion_ramo_graduada_tejida.jpg', badge: 'Nuevo',
+              desc: 'Graduadita tejida a mano con birrete y diploma, lirio granate, lavandas y florcitas tejidas, en papel rojo y blanco con filo dorado, tul con perlas y cinta "Just for you".',
+              incluye: ['Graduadita amigurumi tejida a mano', 'Lirio granate, lavandas y florcitas a crochet', 'Envoltura roja y blanca con tul de perlas', 'Cinta "Just for you"'] },
+
+            // --- Decoraciones y Catering ---
+            { cat: 'decoracion-eventos', nombre: 'Decoración Temática Unicornio', precio: 0, img: 'fotos/decoracion_unicornio_estela.jpg', badge: 'A cotizar',
+              desc: 'Arcos de globos pastel y cromados, paneles temáticos, letras con nombre, número de edad, mesa de dulces y techo de telas. Cotizamos según tema, espacio e invitados.',
+              incluye: ['Arcos de globos', 'Paneles y letras personalizadas', 'Mesa de dulces', 'Montaje y desmontaje'] },
+
+            { cat: 'decoracion-eventos', nombre: 'Decoración Rapunzel para 15 Años', precio: 0, img: 'fotos/decoracion_rapunzel_15.jpg', badge: 'A cotizar',
+              desc: 'Decoración básica temática de Rapunzel: arco de globos lila, morado y dorado, panel con sol y nombre, número 15 en neón, cilindros acrílicos, bases doradas y arreglos florales.',
+              incluye: ['Arco orgánico de globos', 'Panel temático con nombre', 'Número 15 en neón', 'Bases, cilindros y arreglos florales', 'Montaje y desmontaje'] },
+
+            { cat: 'decoracion-eventos', nombre: 'Mesa de Coffee Break', precio: 0, img: 'fotos/catering_mesa_coffee_break.jpg', badge: 'A cotizar', ref: true,
+              desc: 'Coffee break completo para reuniones y eventos: sanguchitos, galletas, petit fours, dispensadores de jugo y agua saborizada, servicio de café y arreglos florales.',
+              incluye: ['Bocaditos salados y dulces', 'Jugos y agua saborizada en dispensadores', 'Servicio de café y vajilla', 'Montaje con arreglos florales'] },
+            { cat: 'decoracion-eventos', nombre: 'Mesa de Bocaditos Gourmet', precio: 0, img: 'fotos/catering_bocaditos_gourmet.jpg', badge: 'A cotizar', ref: true,
+              desc: 'Mesa de bocaditos gourmet: triples, mini hamburguesas, tacos, panecitos de queso, muffins, brownies, copas de fruta y postres. Armamos el menú según tu evento y número de invitados.',
+              incluye: ['Bocaditos salados gourmet', 'Postres y copas de fruta', 'Montaje en bandejas y bases decorativas', 'Menú a medida'] },
+            { cat: 'decoracion-eventos', nombre: 'Mesa de Bocaditos Dulces y Salados', precio: 0, img: 'fotos/catering_mesa_bocaditos.jpg', badge: 'A cotizar', ref: true,
+              desc: 'Mesa de bocaditos clásicos: queques, empanaditas, mini pizzas, galletas y bocaditos fritos, presentados en bases de vidrio. Ideal para cumpleaños, baby showers y reuniones.',
+              incluye: ['Queques y galletas', 'Mini pizzas y empanaditas', 'Bocaditos salados', 'Montaje en bases de vidrio'] },
+
+            // --- Orquídeas ---
+            { cat: 'orquideas-plantas', nombre: 'Orquídea Blanca de Dos Varas', precio: 130, img: 'fotos/orquidea_blanca_dos_varas.jpg', badge: 'Nuevo',
+              desc: 'Orquídea Phalaenopsis blanca con dos varas florales y botones por abrir. Planta viva de floración prolongada, ideal para regalar o decorar.',
+              incluye: ['Planta viva con dos varas florales', 'Tutores y maceta', 'Tarjeta con dedicatoria', 'Indicaciones de cuidado'] },
+            { cat: 'orquideas-plantas', nombre: 'Orquídea de Una Vara', precio: 90, img: 'fotos/orquidea_una_vara.jpg', badge: 'Nuevo',
+              desc: 'Orquídea Phalaenopsis fucsia con venas moradas, de una vara con botones por abrir. Planta viva de floración prolongada.',
+              incluye: ['Planta viva con una vara floral', 'Tutor y maceta', 'Tarjeta con dedicatoria', 'Indicaciones de cuidado'] }
+        ];
+
+
+        // ---------- Lectura de la hoja de cálculo ----------
+        const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        const norm = t => String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+        function parseCSV(text) {
+            const rows = []; let row = [], cell = '', q = false;
+            for (let i = 0; i < text.length; i++) {
+                const ch = text[i];
+                if (q) {
+                    if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+                    else if (ch === '"') q = false;
+                    else cell += ch;
+                } else if (ch === '"') q = true;
+                else if (ch === ',') { row.push(cell); cell = ''; }
+                else if (ch === '\n' || ch === '\r') {
+                    if (ch === '\r' && text[i + 1] === '\n') i++;
+                    row.push(cell); rows.push(row); row = []; cell = '';
+                } else cell += ch;
+            }
+            if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+            return rows;
+        }
+
+        function numero(v) {
+            const n = parseFloat(String(v ?? '').replace(/[^0-9.,]/g, '').replace(',', '.'));
+            return isNaN(n) ? 0 : n;
+        }
+
+        function fotoURL(v) {
+            const t = String(v ?? '').trim();
+            const m = t.match(/\/d\/([\w-]{20,})/) || t.match(/[?&]id=([\w-]{20,})/);
+            if (m) return 'https://lh3.googleusercontent.com/d/' + m[1] + '=w1200';
+            if (/^https?:\/\//i.test(t)) return t;
+            return t ? 'fotos/' + t.replace(/^fotos\//, '') : '';
+        }
+
+        // Si una foto de Drive no carga por el primer enlace, prueba el de miniatura.
+        function fotoFallback(img) {
+            const m = img.src.match(/googleusercontent\.com\/d\/([\w-]+)/);
+            if (m && !img.dataset.retry) { img.dataset.retry = 1; img.src = 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1200'; }
+        }
+
+        async function cargarDesdeHoja() {
+            if (!SHEET_CSV_URL) return false;
+            try {
+                const r = await fetch(SHEET_CSV_URL + (SHEET_CSV_URL.includes('?') ? '&' : '?') + 't=' + Date.now());
+                if (!r.ok) throw new Error(r.status);
+                const filas = parseCSV(await r.text()).filter(f => f.some(c => c.trim() !== ''));
+                const cab = filas.shift().map(norm);
+                const col = nombre => cab.indexOf(nombre);
+                const C = { activo: col('activo'), cat: col('categoria'), nombre: col('nombre'), precio: col('precio'),
+                            original: col('precio anterior'), badge: col('etiqueta'), desc: col('descripcion'),
+                            incluye: col('incluye'), foto: col('foto') };
+                const porNombre = Object.fromEntries(categorias.map(c => [norm(c.nombre), c.id]));
+                const lista = filas.map(f => {
+                    const v = k => C[k] >= 0 ? (f[C[k]] ?? '').trim() : '';
+                    return {
+                        activo: norm(v('activo')) !== 'no',
+                        cat: porNombre[norm(v('cat'))] || v('cat'),
+                        nombre: v('nombre'),
+                        precio: numero(v('precio')),
+                        original: numero(v('original')) || null,
+                        badge: v('badge'),
+                        desc: v('desc'),
+                        incluye: v('incluye').split(';').map(x => x.trim()).filter(Boolean),
+                        img: fotoURL(v('foto'))
+                    };
+                }).filter(p => p.activo && p.nombre);
+                if (!lista.length) return false;
+                productos.splice(0, productos.length, ...lista);
+                return true;
+            } catch (e) {
+                console.warn('No se pudo leer la hoja de cálculo; se usa la lista local.', e);
+                return false;
+            }
+        }
+
+
+        // ---------- WhatsApp (mensajes rápidos) ----------
+        const mensajesWs = [
+            'Hola AURA 🌷, quisiera consultar por un ramo disponible para entrega hoy en Lima.',
+            'Hola AURA 🎓, me gustaría información sobre un detalle de graduación personalizado.',
+            'Hola AURA ✨, quisiera personalizar un detalle. Me gustaría recibir información sobre las opciones disponibles.'
+        ];
+        document.getElementById('ws-mensajes').innerHTML = mensajesWs.map(m =>
+            `<a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}" target="_blank" class="block text-[13px] leading-snug p-3 bg-[#f0ede6] hover:bg-[#c7edc1]/50 text-[#18381a] rounded-xl">${esc(m)}</a>`).join('');
+        const wsPanel = document.getElementById('ws-panel');
+        function cerrarWs() { wsPanel.classList.add('hidden'); }
+        function toggleWs() { wsPanel.classList.toggle('hidden'); }
+
+        // ---------- Buscador ----------
+        let textoBuscar = '';
+        function toggleBuscar() {
+            const barra = document.getElementById('barra-buscar');
+            barra.classList.toggle('hidden');
+            if (!barra.classList.contains('hidden')) document.getElementById('buscar').focus();
+        }
+        function buscar(t) {
+            textoBuscar = norm(t);
+            filtrar(textoBuscar ? 'todos' : catActiva);
+            document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ---------- Bento ----------
+        const bento = document.getElementById('bento');
+        categorias.forEach(c => {
+            const el = document.createElement('button');
+            el.className = `relative rounded-2xl overflow-hidden group text-left ${c.span}`;
+            el.onclick = () => irACategoria(c.id);
+            el.innerHTML = `
+                <img src="${c.img}" alt="${c.nombre}" loading="lazy" style="object-position:${c.pos}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+                <span class="absolute top-5 left-5 bg-white/20 text-white text-[11px] font-bold px-3 py-1 rounded-full backdrop-blur-md border border-white/30 uppercase">✨ ${c.badge}</span>
+                <div class="absolute bottom-5 left-5 right-5 text-white">
+                    <h3 class="font-serif text-3xl font-medium mb-1">${c.nombre}</h3>
+                    <p class="text-sm text-white/90 max-w-xl">${c.desc}</p>
+                    <span class="inline-block mt-3 text-xs font-bold uppercase tracking-widest border-b border-white/70">Ver colección →</span>
+                </div>`;
+            bento.appendChild(el);
+        });
+
+        // ---------- Filtros ----------
+        const filtros = document.getElementById('filtros');
+        const grid = document.getElementById('product-grid');
+        let catActiva = 'todos';
+        [{ id: 'todos', nombre: 'Todos' }, ...categorias].forEach(c => {
+            const b = document.createElement('button');
+            b.className = 'filtro bg-white text-[#685d4c] text-xs uppercase font-semibold px-5 py-2.5 rounded-full whitespace-nowrap border border-[#c2c8be]/40';
+            b.dataset.cat = c.id; b.textContent = c.nombre;
+            b.onclick = () => { limpiarBusqueda(); filtrar(c.id); };
+            filtros.appendChild(b);
+        });
+
+        function precioTexto(p) { return p > 0 ? `S/. ${p}` : 'A cotizar'; }
+
+        function filtrar(id) {
+            catActiva = id;
+            filtros.querySelectorAll('.filtro').forEach(b => b.classList.toggle('activo', b.dataset.cat === id));
+            grid.innerHTML = '';
+            const lista = productos.filter(p => (id === 'todos' || p.cat === id) && (!textoBuscar || norm(p.nombre + ' ' + p.desc).includes(textoBuscar)));
+            if (!lista.length) grid.innerHTML = '<p class="col-span-full text-center text-[#685d4c] py-10">No encontramos ese detalle. Escríbenos por WhatsApp y lo hacemos a tu medida.</p>';
+            lista.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'group cursor-pointer flex flex-col';
+                card.onclick = () => openModal(p);
+                const badge = p.badge ? `<span class="absolute top-3 left-3 bg-[#18381a] text-white text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">${esc(p.badge)}</span>` : '';
+                const real = !p.ref && (p.img.startsWith('fotos/') || p.img.includes('google')) ? `<span class="absolute top-3 right-3 bg-white/95 text-[#18381a] text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">📸 Foto real</span>` : '';
+                const original = p.original ? `<span class="text-[10px] text-[#737970] line-through block text-right">S/. ${esc(p.original)}</span>` : '';
+                card.innerHTML = `
+                    <div class="relative aspect-[4/5] bg-white rounded-2xl overflow-hidden mb-4 border border-[#c2c8be]/30 shadow-sm">
+                        <img src="${esc(p.img)}" alt="${esc(p.nombre)}" loading="lazy" onerror="fotoFallback(this)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        ${badge}${real}
+                    </div>
+                    <div class="flex justify-between items-start mb-1">
+                        <h3 class="font-serif text-lg font-medium text-[#18381a] leading-tight">${esc(p.nombre)}</h3>
+                        <div class="shrink-0 ml-2 text-right"><span class="font-bold text-[#18381a] whitespace-nowrap">${precioTexto(p.precio)}</span>${original}</div>
+                    </div>
+                    <p class="text-xs text-[#685d4c] mb-3">${esc(p.desc)}</p>
+                    <button class="mt-auto w-full bg-[#18381a] text-white text-[11px] font-bold uppercase py-2.5 rounded-xl hover:bg-[#2f4f2f]">${p.precio > 0 ? 'Consultar' : 'Cotizar'}</button>`;
+                grid.appendChild(card);
+            });
+        }
+
+        function limpiarBusqueda() { textoBuscar = ''; const i = document.getElementById('buscar'); if (i) i.value = ''; }
+        function irACategoria(id) {
+            limpiarBusqueda();
+            filtrar(id);
+            document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ---------- Modal ----------
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalContent = document.getElementById('modal-content');
+
+        function openModal(p) {
+            const cat = categorias.find(c => c.id === p.cat);
+            const mi = document.getElementById('modal-img'); delete mi.dataset.retry; mi.onerror = () => fotoFallback(mi);
+            mi.src = p.img;
+            document.getElementById('modal-img').alt = p.nombre;
+            document.getElementById('modal-cat').innerText = cat ? cat.nombre : 'AURA';
+            document.getElementById('modal-title').innerText = p.nombre;
+            document.getElementById('modal-desc').innerText = p.desc;
+            document.getElementById('modal-price').innerText = precioTexto(p.precio);
+            document.getElementById('modal-original').innerText = p.original ? `S/. ${p.original}` : '';
+            document.getElementById('modal-nota').innerText = p.precio > 0 ? 'Incluye IGV & tarjeta' : 'Según tema y espacio';
+            const ul = document.getElementById('modal-incluye'); ul.innerHTML = '';
+            (p.incluye || []).forEach(i => { const li = document.createElement('li'); li.textContent = i; ul.appendChild(li); });
+            const msg = `Hola AURA, vi este detalle en su catálogo y me gustaría información.\nProducto: ${p.nombre}`;
+            document.getElementById('modal-ws-btn').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+            document.getElementById('modal-ws-btn').innerText = p.precio > 0 ? 'Consultar por WhatsApp' : 'Cotizar por WhatsApp';
+            modalOverlay.classList.remove('opacity-0', 'pointer-events-none');
+            modalContent.classList.replace('scale-95', 'scale-100');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modalOverlay.classList.add('opacity-0', 'pointer-events-none');
+            modalContent.classList.replace('scale-100', 'scale-95');
+            document.body.style.overflow = '';
+        }
+
+        modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+        filtrar('todos');
+        cargarDesdeHoja().then(ok => { if (ok) filtrar(catActiva); });
+    </script>
+</body>
+</html>

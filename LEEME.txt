@@ -1,0 +1,9 @@
+AURA - Página web
+
+1. Descomprime esta carpeta.
+2. Abre "index.html" con doble clic (Chrome, Edge, Safari...).
+3. Para publicarla, sube la carpeta COMPLETA (index.html + estilos.css + fotos/)
+   a tu hosting, o arrástrala a https://app.netlify.com/drop
+
+Para cambiar precios, textos o productos: abre index.html con un editor de texto
+y busca la sección "PARA EDITAR" (lista "productos").
